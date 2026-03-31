@@ -1,0 +1,92 @@
+name: CI
+
+on:
+  push:
+    branches: ["main"]
+  pull_request:
+    branches: ["main"]
+
+env:
+  CARGO_TERM_COLOR: always
+
+jobs:
+  build:
+    name: Build
+    runs-on: ubuntu-latest
+    permissions:
+      contents: read
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v6
+
+      - name: Install stable Rust toolchain
+        uses: actions-rust-lang/setup-rust-toolchain@v1
+        with:
+          toolchain: stable
+
+      - name: Build library
+        run: cargo build --lib --verbose
+
+  # ---------------------------------------------------------------------------
+  # Integration tests
+  #
+  # These tests hit the real Azure Code Signing endpoint.  They are disabled
+  # until the required secrets are added to the repository / environment.
+  #
+  # To enable:
+  #   1. Add the following secrets to your GitHub repository:
+  #        AZURE_CLIENT_ID
+  #        AZURE_CLIENT_SECRET
+  #        AZURE_TENANT_ID
+  #        AZURE_SUBSCRIPTION_ID
+  #        AZURE_CODE_SIGNING_BASE_URL
+  #        AZURE_CODE_SIGNING_ACCOUNT
+  #        AZURE_CERTIFICATE_PROFILE_NAME
+  #   2. Uncomment the job below (remove the leading `#` from every line).
+  # ---------------------------------------------------------------------------
+
+  # integration:
+  #   name: Integration Tests
+  #   runs-on: ubuntu-latest
+  #   permissions:
+  #     contents: read
+  #   # Only run on push to main so that PRs from forks (which cannot access
+  #   # secrets) do not fail.
+  #   if: github.event_name == 'push' && github.ref == 'refs/heads/main'
+  #
+  #   env:
+  #     AZURE_CLIENT_ID: ${{ secrets.AZURE_CLIENT_ID }}
+  #     AZURE_CLIENT_SECRET: ${{ secrets.AZURE_CLIENT_SECRET }}
+  #     AZURE_TENANT_ID: ${{ secrets.AZURE_TENANT_ID }}
+  #     AZURE_SUBSCRIPTION_ID: ${{ secrets.AZURE_SUBSCRIPTION_ID }}
+  #     AZURE_CODE_SIGNING_BASE_URL: ${{ secrets.AZURE_CODE_SIGNING_BASE_URL }}
+  #     AZURE_CODE_SIGNING_ACCOUNT: ${{ secrets.AZURE_CODE_SIGNING_ACCOUNT }}
+  #     AZURE_CERTIFICATE_PROFILE_NAME: ${{ secrets.AZURE_CERTIFICATE_PROFILE_NAME }}
+  #
+  #   steps:
+  #     - name: Checkout repository
+  #       uses: actions/checkout@v6
+  #
+  #     - name: Install stable Rust toolchain
+  #       uses: actions-rust-lang/setup-rust-toolchain@v1
+  #       with:
+  #         toolchain: stable
+  #
+  #     - name: Log in to Azure
+  #       uses: azure/login@v2
+  #       with:
+  #         creds: |
+  #           {
+  #             "clientId": "${{ secrets.AZURE_CLIENT_ID }}",
+  #             "clientSecret": "${{ secrets.AZURE_CLIENT_SECRET }}",
+  #             "tenantId": "${{ secrets.AZURE_TENANT_ID }}",
+  #             "subscriptionId": "${{ secrets.AZURE_SUBSCRIPTION_ID }}"
+  #           }
+  #
+  #     - name: Run integration tests
+  #       run: >
+  #         cargo test
+  #         --features integration_tests
+  #         --test integration_tests
+  #         --
+  #         --nocapture
