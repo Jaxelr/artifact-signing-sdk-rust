@@ -316,9 +316,9 @@ Integration tests require a real Azure Artifact Signing account. Set the followi
 
 | Variable | Description | Example |
 |----------|-------------|---------|
-| `AZURE_CODE_SIGNING_BASE_URL` | Regional endpoint | `https://eus.codesigning.azure.net` |
-| `AZURE_CODE_SIGNING_ACCOUNT` | Code signing account name | `my-account` |
-| `AZURE_CERTIFICATE_PROFILE_NAME` | Certificate profile name | `my-profile` |
+| `AZURE_ARTIFACT_SIGNING_BASE_URL` | Regional endpoint | `https://eus.codesigning.azure.net` |
+| `ARTIFACT_SIGNING_ACCOUNT` | Code signing account name | `my-account` |
+| `CERTIFICATE_PROFILE_NAME` | Certificate profile name | `my-profile` |
 
 Ensure you are logged in with a tool that provides a valid credential (e.g., `az login`), then run:
 
