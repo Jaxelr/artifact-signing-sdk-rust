@@ -40,7 +40,7 @@ jobs:
   #        AZURE_TENANT_ID
   #        AZURE_SUBSCRIPTION_ID
   #        AZURE_ARTIFACT_SIGNING_BASE_URL
-  #        AZURE_ARTIFACT_SIGNING_ACCOUNT
+  #        ARTIFACT_SIGNING_ACCOUNT
   #        CERTIFICATE_PROFILE_NAME
   #   2. Uncomment the job below (remove the leading `#` from every line).
   # ---------------------------------------------------------------------------
