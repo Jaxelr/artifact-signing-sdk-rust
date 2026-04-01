@@ -9,9 +9,9 @@
 //! # Log in with the Azure CLI first (or set AZURE_CLIENT_ID / AZURE_CLIENT_SECRET / AZURE_TENANT_ID)
 //! az login
 //!
-//! export AZURE_CODE_SIGNING_BASE_URL=https://eus.codesigning.azure.net
-//! export AZURE_CODE_SIGNING_ACCOUNT=<your-account-name>
-//! export AZURE_CERTIFICATE_PROFILE_NAME=<your-profile-name>
+//! export AZURE_ARTIFACT_SIGNING_BASE_URL=https://eus.codesigning.azure.net
+//! export ARTIFACT_SIGNING_ACCOUNT=<your-account-name>
+//! export CERTIFICATE_PROFILE_NAME=<your-profile-name>
 //!
 //! cargo test --features integration_tests --test integration_tests -- --nocapture
 //! ```
@@ -31,9 +31,9 @@ fn env(key: &str) -> String {
 }
 
 fn build_client() -> artifact_signing_sdk::client::CertificateProfileClient {
-    let base_url = env("AZURE_CODE_SIGNING_BASE_URL");
-    let account = env("AZURE_CODE_SIGNING_ACCOUNT");
-    let profile = env("AZURE_CERTIFICATE_PROFILE_NAME");
+    let base_url = env("AZURE_ARTIFACT_SIGNING_BASE_URL");
+    let account = env("ARTIFACT_SIGNING_ACCOUNT");
+    let profile = env("CERTIFICATE_PROFILE_NAME");
 
     let credential: std::sync::Arc<dyn TokenCredential> =
         DeveloperToolsCredential::new(None).expect("DeveloperToolsCredential");
