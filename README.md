@@ -1,10 +1,10 @@
 # Artifact Signing SDK for Rust
 
-A Rust SDK for the [Azure Artifact Signing](https://learn.microsoft.com/azure/trusted-signing/) service. This library wraps the [CertificateProfile REST API](https://learn.microsoft.com/rest/api/codesigning/) and provides an ergonomic async client for signing artifacts, polling for results, and retrieving certificate information.
+A Rust SDK for the [Azure Artifact Signing](https://learn.microsoft.com/azure/artifact-signing/) service. 
 
 ## Features
 
-- Submit signing requests using a wide range of signature algorithms (RSA, ECDSA, PSS)
+- Submit signing requests using a wide range of signature algorithms (RSA)
 - Poll for signing operation status automatically with `sign_and_wait`
 - Retrieve Extended Key Usages (EKUs), root certificates, and certificate chains
 - Pluggable Azure credential support via [`azure_identity`](https://crates.io/crates/azure_identity)
@@ -13,7 +13,7 @@ A Rust SDK for the [Azure Artifact Signing](https://learn.microsoft.com/azure/tr
 ## Prerequisites
 
 - Rust 1.70 or later
-- An [Azure Artifact Signing](https://learn.microsoft.com/azure/trusted-signing/quickstart) account, code signing account, and certificate profile
+- An [Azure Artifact Signing](https://learn.microsoft.com/azure/artifact-signing/quickstart) account, code signing account, and certificate profile
 - Azure credentials (service principal, managed identity, or developer tools credential)
 
 ## Installation
@@ -332,11 +332,10 @@ cargo test --features integration_tests
 
 ## Related Resources
 
-- [Azure Artifact Signing documentation](https://learn.microsoft.com/azure/trusted-signing/)
-- [Artifact Signing quickstart](https://learn.microsoft.com/azure/trusted-signing/quickstart)
-- [Azure Code Signing REST API reference](https://learn.microsoft.com/rest/api/codesigning/)
-- [Artifact Signing supported regions](https://learn.microsoft.com/azure/trusted-signing/concept-trusted-signing-resources-roles#supported-regions)
-- [Choosing the right signature algorithm](https://learn.microsoft.com/azure/trusted-signing/concept-trusted-signing-cert-management)
+- [Azure Artifact Signing documentation](https://learn.microsoft.com/azure/artifact-signing/)
+- [Artifact Signing quickstart](https://learn.microsoft.com/azure/artifact-signing/quickstart)
+- [Artifact Signing supported regions](https://learn.microsoft.com/azure/trusted-signing/concept-artifact-signing-resources-roles#supported-regions)
+- [Choosing the right signature algorithm](https://learn.microsoft.com/azure/artifact-signing/concept-artifact-signing-cert-management)
 - [`azure_identity` crate (credential providers)](https://crates.io/crates/azure_identity)
 
 ## License
