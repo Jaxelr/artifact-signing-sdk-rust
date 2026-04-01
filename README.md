@@ -1,6 +1,6 @@
 # Artifact Signing SDK for Rust
 
-A Rust SDK for the [Azure Code Signing](https://learn.microsoft.com/azure/trusted-signing/) (Trusted Signing) service. This library wraps the [CertificateProfile REST API](https://learn.microsoft.com/rest/api/codesigning/) and provides an ergonomic async client for signing artifacts, polling for results, and retrieving certificate information.
+A Rust SDK for the [Azure Artifact Signing](https://learn.microsoft.com/azure/trusted-signing/) service. This library wraps the [CertificateProfile REST API](https://learn.microsoft.com/rest/api/codesigning/) and provides an ergonomic async client for signing artifacts, polling for results, and retrieving certificate information.
 
 ## Features
 
@@ -13,7 +13,7 @@ A Rust SDK for the [Azure Code Signing](https://learn.microsoft.com/azure/truste
 ## Prerequisites
 
 - Rust 1.70 or later
-- An [Azure Trusted Signing](https://learn.microsoft.com/azure/trusted-signing/quickstart) account, code signing account, and certificate profile
+- An [Azure Artifact Signing](https://learn.microsoft.com/azure/trusted-signing/quickstart) account, code signing account, and certificate profile
 - Azure credentials (service principal, managed identity, or developer tools credential)
 
 ## Installation
@@ -110,7 +110,7 @@ let client = CertificateProfileClientBuilder::new(
 .build()?;
 ```
 
-The base URL is region-specific. See the [Azure Trusted Signing regional endpoints](https://learn.microsoft.com/azure/trusted-signing/concept-trusted-signing-resources-roles#supported-regions) for a full list.
+The base URL is region-specific. See the [Azure Artifact Signing regional endpoints](https://learn.microsoft.com/azure/trusted-signing/concept-trusted-signing-resources-roles#supported-regions) for a full list.
 
 ---
 
@@ -314,7 +314,7 @@ cargo test
 
 ### Integration Tests
 
-Integration tests require a real Azure Trusted Signing account. Set the following environment variables before running:
+Integration tests require a real Azure Artifact Signing account. Set the following environment variables before running:
 
 | Variable | Description | Example |
 |----------|-------------|---------|
@@ -332,10 +332,10 @@ cargo test --features integration_tests
 
 ## Related Resources
 
-- [Azure Trusted Signing documentation](https://learn.microsoft.com/azure/trusted-signing/)
-- [Trusted Signing quickstart](https://learn.microsoft.com/azure/trusted-signing/quickstart)
+- [Azure Artifact Signing documentation](https://learn.microsoft.com/azure/trusted-signing/)
+- [Artifact Signing quickstart](https://learn.microsoft.com/azure/trusted-signing/quickstart)
 - [Azure Code Signing REST API reference](https://learn.microsoft.com/rest/api/codesigning/)
-- [Trusted Signing supported regions](https://learn.microsoft.com/azure/trusted-signing/concept-trusted-signing-resources-roles#supported-regions)
+- [Artifact Signing supported regions](https://learn.microsoft.com/azure/trusted-signing/concept-trusted-signing-resources-roles#supported-regions)
 - [Choosing the right signature algorithm](https://learn.microsoft.com/azure/trusted-signing/concept-trusted-signing-cert-management)
 - [`azure_identity` crate (credential providers)](https://crates.io/crates/azure_identity)
 
