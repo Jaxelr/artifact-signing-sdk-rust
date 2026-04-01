@@ -2,7 +2,7 @@
 name = "artifact_signing_sdk"
 version = "0.1.0"
 edition = "2021"
-description = "Rust SDK for Azure Code Signing (CertificateProfile) service"
+description = "Rust SDK for the Artifact Signing service"
 license = "MIT"
 
 [features]
