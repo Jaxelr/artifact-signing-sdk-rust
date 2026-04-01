@@ -2,6 +2,10 @@
 
 A Rust SDK for the [Azure Artifact Signing](https://learn.microsoft.com/azure/artifact-signing/) service. 
 
+> [!IMPORTANT]
+> This is not an official Azure SDK. This library was developed by the author and it is maintained by the community.
+> For dataplane SDKs, there isn't currently an official Azure SDK for Artifact Signing in Rust.
+
 ## Features
 
 - Submit signing requests using a wide range of signature algorithms (RSA)
