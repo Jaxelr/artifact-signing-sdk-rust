@@ -13,7 +13,7 @@ A Rust SDK for the [Azure Artifact Signing](https://learn.microsoft.com/azure/ar
 ## Prerequisites
 
 - Rust 1.70 or later
-- An [Azure Artifact Signing](https://learn.microsoft.com/azure/artifact-signing/quickstart) account, code signing account, and certificate profile
+- An [Azure Artifact Signing](https://learn.microsoft.com/azure/artifact-signing/quickstart) account and certificate profile
 - Azure credentials (service principal, managed identity, or developer tools credential)
 
 ## Installation
@@ -31,7 +31,9 @@ azure_identity = "0.33"
 
 The SDK accepts any credential that implements [`azure_core::credentials::TokenCredential`](https://docs.rs/azure_core/latest/azure_core/credentials/trait.TokenCredential.html). The examples below use [`DeveloperToolsCredential`](https://docs.rs/azure_identity/latest/azure_identity/struct.DeveloperToolsCredential.html), which automatically picks up credentials from the Azure CLI, Visual Studio Code, and other local developer tools.
 
-For production workloads, consider using a [managed identity](https://learn.microsoft.com/azure/active-directory/managed-identities-azure-resources/overview) or a [service principal with client secret/certificate](https://learn.microsoft.com/azure/active-directory/develop/app-objects-and-service-principals).
+For production workloads, consider using a [managed identity](https://learn.microsoft.com/azure/active-directory/managed-identities-azure-resources/overview) or a [service principal with federated credentials](https://learn.microsoft.com/azure/active-directory/develop/app-objects-and-service-principals).
+
+See the [azure identity crate for more information](https://docs.rs/azure_identity/latest/azure_identity/index.html)
 
 ```rust
 use std::sync::Arc;
@@ -149,10 +151,6 @@ println!("Status: {:?}", status.status);
 | `PS256`   | RSASSA-PSS with SHA-256 |
 | `PS384`   | RSASSA-PSS with SHA-384 |
 | `PS512`   | RSASSA-PSS with SHA-512 |
-| `ES256`   | ECDSA with P-256 and SHA-256 |
-| `ES384`   | ECDSA with P-384 and SHA-384 |
-| `ES512`   | ECDSA with P-521 and SHA-512 |
-| `ES256K`  | ECDSA with secp256k1 and SHA-256 |
 
 ---
 
@@ -303,14 +301,6 @@ match client.sign_and_wait(request, None).await {
 ---
 
 ## Running Tests
-
-### Unit Tests
-
-Unit tests use [wiremock](https://crates.io/crates/wiremock) to mock HTTP responses and do not require Azure credentials:
-
-```bash
-cargo test
-```
 
 ### Integration Tests
 
