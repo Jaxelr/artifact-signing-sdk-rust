@@ -334,8 +334,6 @@ cargo test --features integration_tests
 
 - [Azure Artifact Signing documentation](https://learn.microsoft.com/azure/artifact-signing/)
 - [Artifact Signing quickstart](https://learn.microsoft.com/azure/artifact-signing/quickstart)
-- [Artifact Signing supported regions](https://learn.microsoft.com/azure/trusted-signing/concept-artifact-signing-resources-roles#supported-regions)
-- [Choosing the right signature algorithm](https://learn.microsoft.com/azure/artifact-signing/concept-artifact-signing-cert-management)
 - [`azure_identity` crate (credential providers)](https://crates.io/crates/azure_identity)
 
 ## License
