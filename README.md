@@ -302,6 +302,14 @@ match client.sign_and_wait(request, None).await {
 
 ## Running Tests
 
+### Unit Tests
+
+Unit tests use [wiremock](https://crates.io/crates/wiremock) to mock HTTP responses and do not require Azure credentials:
+
+```bash
+cargo test
+```
+
 ### Integration Tests
 
 Integration tests require a real Azure Artifact Signing account. Set the following environment variables before running:
