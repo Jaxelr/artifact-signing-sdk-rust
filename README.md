@@ -1,6 +1,6 @@
 # Artifact Signing SDK for Rust
 
-A Rust SDK for the [Azure Artifact Signing](https://learn.microsoft.com/azure/artifact-signing/) service. 
+A Rust SDK for the [Artifact Signing](https://learn.microsoft.com/azure/artifact-signing/) service. 
 
 > [!IMPORTANT]
 > This is not an official Azure SDK. This library was developed by the author and it is maintained by the community.
@@ -116,7 +116,7 @@ let client = CertificateProfileClientBuilder::new(
 .build()?;
 ```
 
-The base URL is region-specific. See the [Azure Artifact Signing regional endpoints](https://learn.microsoft.com/azure/trusted-signing/concept-trusted-signing-resources-roles#supported-regions) for a full list.
+The base URL is region-specific. See the [Artifact Signing regional endpoints](https://learn.microsoft.com/azure/artifact-signing/quickstart?#azure-regions-that-support-artifact-signing) for a full list.
 
 ---
 
@@ -316,7 +316,7 @@ cargo test
 
 ### Integration Tests
 
-Integration tests require a real Azure Artifact Signing account. Set the following environment variables before running:
+Integration tests require a real Artifact Signing account. Set the following environment variables before running:
 
 | Variable | Description | Example |
 |----------|-------------|---------|
@@ -334,7 +334,7 @@ cargo test --features integration_tests
 
 ## Related Resources
 
-- [Azure Artifact Signing documentation](https://learn.microsoft.com/azure/artifact-signing/)
+- [Artifact Signing documentation](https://learn.microsoft.com/azure/artifact-signing/)
 - [Artifact Signing quickstart](https://learn.microsoft.com/azure/artifact-signing/quickstart)
 - [`azure_identity` crate (credential providers)](https://crates.io/crates/azure_identity)
 
