@@ -1,6 +1,6 @@
 # Artifact Signing SDK for Rust
 
-A Rust SDK for the [Artifact Signing](https://learn.microsoft.com/azure/artifact-signing/) service. 
+A Rust SDK to use with the the [Artifact Signing](https://learn.microsoft.com/azure/artifact-signing/) service. 
 
 > [!IMPORTANT]
 > This is not an official Azure SDK. This library was developed by the author and it is maintained by the community.
