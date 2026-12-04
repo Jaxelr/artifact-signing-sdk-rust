@@ -8,7 +8,7 @@ A Rust SDK to use with the the [Artifact Signing](https://learn.microsoft.com/az
 
 ## Features
 
-- Submit signing requests using a wide range of signature algorithms (RSA)
+- Submit signing requests using RSA, ECDSA, and post-quantum ML-DSA algorithm identifiers
 - Poll for signing operation status automatically with `sign_and_wait`
 - Retrieve Extended Key Usages (EKUs), root certificates, and certificate chains
 - Pluggable Azure credential support via [`azure_identity`](https://crates.io/crates/azure_identity)
@@ -155,6 +155,12 @@ println!("Status: {:?}", status.status);
 | `PS256`   | RSASSA-PSS with SHA-256 |
 | `PS384`   | RSASSA-PSS with SHA-384 |
 | `PS512`   | RSASSA-PSS with SHA-512 |
+| `MLDSA44` | ML-DSA-44 (FIPS 204) |
+| `MLDSA65` | ML-DSA-65 (FIPS 204) |
+| `MLDSA87` | ML-DSA-87 (FIPS 204) |
+
+The SDK sends these identifiers as the `signatureAlgorithm` value in the existing
+sign request. Algorithm availability depends on the service and certificate profile.
 
 ---
 

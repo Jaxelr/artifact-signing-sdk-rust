@@ -14,6 +14,9 @@ pub enum SignatureAlgorithm {
     ES384,
     ES512,
     ES256K,
+    MLDSA44,
+    MLDSA65,
+    MLDSA87,
 }
 
 /// Status of a sign operation.
