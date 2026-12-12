@@ -52,3 +52,4 @@ pub(crate) mod operations;
 
 pub use client::{CertificateProfileClient, CertificateProfileClientBuilder};
 pub use error::Error;
+pub use operations::sign::SignOptions;

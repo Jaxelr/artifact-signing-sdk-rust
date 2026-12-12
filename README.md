@@ -126,7 +126,7 @@ Use `sign` to submit a signing request and get the initial status. If the servic
 
 ```rust
 use artifact_signing_sdk::models::{SignRequest, SignatureAlgorithm};
-use artifact_signing_sdk::operations::sign::SignOptions;
+use artifact_signing_sdk::SignOptions;
 
 let request = SignRequest::new(
     SignatureAlgorithm::RS256,
